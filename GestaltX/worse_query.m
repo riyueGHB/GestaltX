@@ -33,6 +33,7 @@
 #include <stdarg.h>
 #include "worse_query.h"
 #import "GXCacheDirectory.h"
+#import "GXMGTokenAccess.h"
 
 typedef void *(*container_query_create_fn)(void);
 typedef void (*container_query_set_class_fn)(void *, uint64_t);
@@ -54,7 +55,20 @@ static void wq_log(NSString *format, ...) {
     va_end(arguments);
     NSLog(@"[worse_query] %@", message);
     [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
-                                                      object:nil userInfo:@{@"message": message}];
+                                                      object:nil userInfo:@{@"message": [@"[worse_query] " stringByAppendingString:message]}];
+}
+
+// Handle release is route-neutral; never label it worse_query when hotd0g was used.
+static void wq_access_log(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
+static void wq_access_log(NSString *format, ...) {
+    va_list arguments;
+    va_start(arguments, format);
+    NSString *message = [[NSString alloc] initWithFormat:format arguments:arguments];
+    va_end(arguments);
+    NSString *tagged = [@"[access] " stringByAppendingString:message];
+    NSLog(@"%@", tagged);
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"GestaltX.worse_query.log"
+                                                      object:nil userInfo:@{@"message": tagged}];
 }
 
 // So, who's ready for round two?
@@ -75,6 +89,10 @@ int64_t worse_query(NSString *target, NSString *group, bool alt_flags, bool crea
     // An App Group identifier you control is required for this
     NSFileManager *files = [NSFileManager defaultManager];
     NSURL *groupRoot = [files containerURLForSecurityApplicationGroupIdentifier: group];
+    if (groupRoot && [GXMGTokenAccess isProtectedAppGroup:group containerPath:groupRoot.path]) {
+        wq_log(@"Refusing protected App Group %@", group);
+        return -1;
+    }
     if (!groupRoot) { wq_log(@"App Group unavailable, return=-1"); return -1; }
     wq_log(@"App Group resolved"); // App Group doesn't exist or we can't access it
     NSString *caches = [[groupRoot URLByAppendingPathComponent: @"Library/Caches"] path];
@@ -159,12 +177,15 @@ int64_t worse_query(NSString *target, NSString *group, bool alt_flags, bool crea
     return handle;
 }
 
+extern const int64_t GXSandboxTokenLeaseHandle;
+
 // You should probably call this when you're done
 void worse_query_release(int64_t handle) {
-    if (handle < 0) { wq_log(@"Release skipped: invalid handle=%lld", (long long)handle); return; }
+    if (handle == GXSandboxTokenLeaseHandle) return;
+    if (handle < 0) { wq_access_log(@"Release skipped: invalid handle=%lld", (long long)handle); return; }
     sandbox_extension_release_fn release_extension = (sandbox_extension_release_fn)dlsym(RTLD_DEFAULT, "sandbox_extension_release");
     if (release_extension) {
         int result = release_extension(handle);
-        wq_log(@"Extension release: handle=%lld result=%d", (long long)handle, result);
-    } else { wq_log(@"Extension release API unavailable"); }
+        wq_access_log(@"Extension release: handle=%lld result=%d", (long long)handle, result);
+    } else { wq_access_log(@"Extension release API unavailable"); }
 }

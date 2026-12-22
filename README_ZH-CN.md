@@ -4,8 +4,8 @@
 
 <h1 align="center">GestaltX</h1>
 
-[![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#兼容性)
+[![Version](https://img.shields.io/badge/version-1.2.4-blue)](https://github.com/huamidev/GestaltX)
+[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#兼容性)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -18,7 +18,7 @@
 | 分类 | 预设与工具 |
 | --- | --- |
 | 显示 | 灵动岛功能标记与布局、全天候显示、AOD 色彩、高亮度 AOD、AOD 翻页组件、HDR 照片显示、壁纸视差、液态玻璃低性能渲染，以及实验性的 PWM 与 DisplayPort 标记 |
-| 设备 | 机型名称、开关机提示音、充电上限、轻点唤醒、相机控制设置、操作按钮设置、车祸检测 SOS、音频混音、FaceTime 空间音频 |
+| 设备 | 机型名称、开关机提示音、充电上限、轻点唤醒、相机控制设置、操作按钮设置、车祸检测 SOS、音频混音、FaceTime 空间音频、解除 CH/A 限制（green-tea / not-green-tea 缓存标志，可尝试强开 Siri AI / Apple Intelligence 与解除添加 eSIM 限制） |
 | iPad | Apple Pencil 设置、台前调度功能标记、iPad 应用兼容性 |
 | 智能 | 独立的地区代码选项、Apple 智能功能标记、端侧 Siri、音频智能、个人翻译、照片消除、手写合成、常听 Hey Siri 及销售地区选项；国行设备可尝试开启 AI |
 | 高级 | Apple 内部功能标记、需单独确认启用的系统全局 InternalBuild 标记、内部设置包、安全研究设备标记 |
@@ -37,9 +37,11 @@
 
 ## 兼容性
 
-支持 **iOS / iPadOS 27.0 – 27.3 beta 1**。**iOS / iPadOS 26.x 不支持本机 MobileGestalt 访问。** 基于 [worse_query](https://github.com/forcequitOS/worse_query)。**worse_query 只能在 iOS / iPadOS 27.3 beta 1 及以前使用，27.3 beta 2 及以后不支持。**SystemGroup 访问需要 iOS 27，功能可用性因设备与系统而异，同时支持本地 plist 编辑。
+支持 **iOS / iPadOS 26.0 – 27.4 Beta**。iOS 26 与 27.0–27.2 的 MobileGestalt cache 走 legacy App Group 容器查询；iOS 27.3+ 走 hotd0g/splork 父目录授权 + 单组 race。基于 [worse_query](https://github.com/forcequitOS/worse_query) 与 [hotd0g](https://github.com/lostfnm/hotd0g)。**worse_query 只能在 iOS / iPadOS 27.3 beta 1 及以前使用；27.3 beta 2 及以后改用 hotd0g/splork 路由访问 MobileGestalt。** 功能可用性因设备与系统而异，同时支持本地 plist 编辑。
 
 签名所用的证书及描述文件必须提供至少一个可用的 App Group。主应用和内置分享扩展必须签入至少一个**相同的 App Group**，重签时请保留分享扩展。两者均会在运行时读取实际签名中的 App Group。发布的 IPA 使用 ad-hoc 签名嵌入这些 entitlements，便于 SideStore、AltStore 在重签时识别，不使用开发者证书。
+
+> **LiveContainer：** GestaltX 1.2.4 已支持在 LiveContainer 内安全使用。iOS 27.3 及以上需要 LiveContainer 至少有一个额外的非活动空 App Group（默认的 SideStore + AltStore 双 group 在另一个商店未使用时通常就满足；否则给 LiveContainer 额外签入一个未使用的 App Group）。GestaltX 不会碰 LiveContainer 的活动 App Group；没有安全额外 group 时会直接阻止 MG 访问。iOS 27.2 及以下走 legacy 路线，仅临时替换 `Library/Caches`。如果 LiveContainer 只有 1 个 App Group，请使用独立安装的 GestaltXHelper 生成 Token 导入，或独立安装 GestaltX。
 
 ## 下载
 
@@ -76,6 +78,9 @@ GestaltX 跟随 iOS 的语言设置，默认及回退语言为英语。波斯语
 ## 鸣谢
 
 - [forcequitOS / Taj C — worse_query](https://github.com/forcequitOS/worse_query)
+- [lostfnm / Simon Münch — hotd0g](https://github.com/lostfnm/hotd0g)
+- [huami1314 / lostfnm — Splork (hotd0g fork)](https://github.com/huami1314/splork)
+- [YangJiiii / rooootdev — blobswap](https://github.com/YangJiiii/blobswap)
 - [neonmodder123](https://github.com/neonmodder123)
 - [skadz108](https://github.com/skadz108)
 - [rooootdev — NeoSpring](https://github.com/rooootdev/neospring)

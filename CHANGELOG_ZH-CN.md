@@ -2,6 +2,42 @@
 
 [English](CHANGELOG.md) | 简体中文
 
+## [1.2.4] - 2026-12-23
+
+构建号 `12230121`。
+
+### 修复
+
+- 修复 iOS 27.3.1 上 App Group 容器路径切换到其他 UUID 后 MobileGestalt token 获取失败的问题。
+- 改进 LiveContainer 处理：iOS 27.3+ 可安全使用额外的空 App Group，活动容器和受保护容器仍会被拦截。
+- 移除 iOS 27.3+ 竞态失败后无效的 legacy 兜底流程。
+
+## [1.2.3] - 2026-12-23
+
+构建号 `12230022`。
+
+### 修复
+
+- 修复 LiveContainer 上的一些问题。
+
+## [1.2.1] - 2026-12-22
+
+构建号 `12222343`。
+
+### 新增
+
+- 支持范围扩展至 iOS 26.0 – 27.4 beta。
+- 新增 Sandbox Token（blobswap）支持：可导入外部沙盒 Token，也可通过激活助手生成并复制供其他 Bundle ID 使用的 Token。
+
+### 调整
+
+- 基于 splork（hotd0g 的 fork）重建 MobileGestalt token 路由，仅需普通签名的 App Group，无需私有 entitlements。
+
+### 修复
+
+- 修复 GestaltX 在 LiveContainer 内运行时可能导致 LiveContainer 证书与 App Group 数据丢失的问题。iOS 27.3 及以上会拒绝使用受保护的 LiveContainer/App Group 容器（请额外提供一个未使用的 App Group 或独立安装 GestaltX）；iOS 27.2 及以下可使用 legacy 路线，仅临时替换 `Library/Caches`，不会触碰容器根目录或证书。
+- 容器根目录交换支持崩溃恢复，并移除了 verify miss 时会丢弃原容器的破坏性逻辑。
+
 ## [1.1.1] - 2026-11-14
 
 构建号 `11140102`。

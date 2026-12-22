@@ -4,8 +4,8 @@
 
 <h1 align="center">GestaltX</h1>
 
-[![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#호환성)
+[![Version](https://img.shields.io/badge/version-1.2.4-blue)](https://github.com/huamidev/GestaltX)
+[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#호환성)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -18,7 +18,7 @@ iPhone과 iPad용 MobileGestalt 편집기입니다. [huamidev](https://github.co
 | 분류 | 프리셋과 도구 |
 | --- | --- |
 | 디스플레이 | Dynamic Island 지원 여부 및 레이아웃, 상시표시형 디스플레이(AOD), AOD 색상 선명도, 고휘도 AOD, AOD 플립북, HDR 사진 표시, 배경화면 시차 효과, Liquid Glass 저전력 렌더링, 실험적인 PWM·DisplayPort 플래그 |
-| 기기 | 모델명, 전원 켬 및 끔 사운드, 충전 한도, 탭하여 깨우기, 카메라 컨트롤 설정, 동작 버튼 설정, 충돌 감지, 오디오 믹스, FaceTime 공간 음향 |
+| 기기 | 모델명, 전원 켬 및 끔 사운드, 충전 한도, 탭하여 깨우기, 카메라 컨트롤 설정, 동작 버튼 설정, 충돌 감지, 오디오 믹스, FaceTime 공간 음향, CH/A 제한 해제(green-tea / not-green-tea 캐시 플래그, Siri AI / Apple Intelligence 강제 활성화 및 eSIM 추가 제한 해제 시도) |
 | iPad | Apple Pencil 설정, 스테이지 매니저 지원 여부, iPad 앱 호환성 |
 | 인텔리전스 | 판매 지역과 별도로 설정하는 지역 코드, Apple Intelligence 기능, 온디바이스 Siri, 오디오 인텔리전스, 개인 번역기, 사진 클린업, 손글씨 합성, 항상 'Siri' 듣기, 중국 본토 기기의 AI 활성화를 시도하는 판매 지역 옵션 |
 | 고급 | Apple 내부 기능 플래그, 활성화 전 별도 확인을 거치는 시스템 전체 InternalBuild 플래그, 내부 설정 번들, 보안 리서치 기기 플래그 |
@@ -47,9 +47,11 @@ AI 활성화는 보통 지역 코드만 변경해도 시도할 수 있으며, �
 
 ## 호환성
 
-**iOS / iPadOS 27.0 – 27.3 beta 1**을 지원합니다. **iOS / iPadOS 26.x에서는 기기의 MobileGestalt에 직접 접근하는 기능을 지원하지 않습니다.** [worse_query](https://github.com/forcequitOS/worse_query)를 사용합니다. **worse_query는 iOS / iPadOS 27.3 beta 1 이하에서만 작동하며 27.3 beta 2 이상은 지원하지 않습니다.** SystemGroup 접근에는 iOS 27이 필요합니다. 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
+**iOS / iPadOS 26.0 – 27.4 Beta**를 지원합니다. iOS 26 및 27.0–27.2에서는 레거시 App Group 쿼리를, iOS 27.3+에서는 hotd0g/splork 상위 디렉터리 권한과 단일 그룹 race를 사용합니다. [worse_query](https://github.com/forcequitOS/worse_query)와 [hotd0g](https://github.com/lostfnm/hotd0g)를 사용합니다. **worse_query는 iOS / iPadOS 27.3 beta 1 이하에서만 작동하며 27.3 beta 2 이상에서는 MobileGestalt 접근에 hotd0g/splork 경로를 사용합니다.** 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
 
 앱을 서명하려면 App Group을 하나 이상 사용할 수 있는 인증서와 프로비저닝 프로파일이 필요합니다. 앱과 내장 공유 확장 프로그램이 **동일한 App Group을 하나 이상 사용하도록** 서명하고, 재서명할 때도 확장 프로그램을 유지하세요. 앱과 확장 프로그램은 실행 시 서명에 실제로 포함된 App Group을 확인합니다. 배포되는 IPA는 개발자 인증서 대신 ad-hoc 방식으로 서명되어 있으며, SideStore와 AltStore가 재서명할 때 인식할 수 있도록 해당 권한이 포함되어 있습니다.
+
+> **LiveContainer:** GestaltX 1.2.4은 LiveContainer 내에서 안전한 사용을 지원합니다. iOS 27.3 이상에서는 LiveContainer에 비활성이며 비어 있는 추가 App Group이 최소 하나 필요합니다(기본 SideStore + AltStore 두 그룹은 다른 스토어를 사용하지 않으면 보통 그대로 사용할 수 있습니다. 없는 경우 사용하지 않는 App Group을 추가로 서명하세요). GestaltX는 LiveContainer의 활성 App Group을 건드리지 않으며, 안전한 추가 그룹이 없으면 MG 접근을 차단합니다. iOS 27.2 이하에서는 레거시 `Library/Caches` 전용 경로를 사용합니다. App Group이 하나뿐이라면 단독 설치한 GestaltXHelper로 토큰을 생성해 가져오거나 GestaltX를 단독 설치하세요.
 
 ## 다운로드
 
@@ -88,6 +90,9 @@ GestaltX는 iOS 언어 설정을 따릅니다. 기본 언어는 영어이며, �
 ## 감사의 글
 
 - [forcequitOS / Taj C — worse_query](https://github.com/forcequitOS/worse_query)
+- [lostfnm / Simon Münch — hotd0g](https://github.com/lostfnm/hotd0g)
+- [huami1314 / lostfnm — Splork (hotd0g fork)](https://github.com/huami1314/splork)
+- [YangJiiii / rooootdev — blobswap](https://github.com/YangJiiii/blobswap)
 - [neonmodder123](https://github.com/neonmodder123)
 - [skadz108](https://github.com/skadz108)
 - [rooootdev — NeoSpring](https://github.com/rooootdev/neospring)

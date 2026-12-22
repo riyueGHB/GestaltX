@@ -4,8 +4,8 @@
 
 <h1 align="center">GestaltX</h1>
 
-[![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#compatibility)
+[![Version](https://img.shields.io/badge/version-1.2.4-blue)](https://github.com/huamidev/GestaltX)
+[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#compatibility)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -18,7 +18,7 @@ A MobileGestalt editor for iPhone and iPad. Developed by [huamidev](https://gith
 | Category | Presets and tools |
 | --- | --- |
 | Display | Dynamic Island capability and layout, Always-On Display, AOD Vibrancy, high-luminance AOD, AOD flipbook, HDR photo display, wallpaper parallax, Liquid Glass low-power rendering, experimental PWM and DisplayPort flags |
-| Device | Model name, boot/shutdown chime, charge limit, tap to wake, Camera Control settings, Action Button settings, Collision SOS, Audio Mix, Spatial FaceTime audio |
+| Device | Model name, boot/shutdown chime, charge limit, tap to wake, Camera Control settings, Action Button settings, Collision SOS, Audio Mix, Spatial FaceTime audio, and Remove CH/A Restriction (green-tea / not-green-tea cache flags; can be used to attempt force-enabling Siri AI / Apple Intelligence and removing eSIM addition limits) |
 | iPad | Apple Pencil settings, Stage Manager capability, iPad app compatibility |
 | Intelligence | Independent region-code options, Apple Intelligence capability flag, on-device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, always-listening Hey Siri, and sales-region options for activation attempts on China-mainland devices |
 | Advanced | Apple internal feature flags, the system-wide InternalBuild flag with explicit enable confirmation, internal settings bundle, Security Research Device flag |
@@ -45,9 +45,11 @@ Recovery currently recognizes iPhone 11 through iPhone 15/15 Plus (including the
 
 ## Compatibility
 
-Supports **iOS / iPadOS 27.0 – 27.3 beta 1**. **iOS / iPadOS 26.x is not supported for on-device MobileGestalt access.** Powered by [worse_query](https://github.com/forcequitOS/worse_query). **worse_query only works on iOS / iPadOS 27.3 beta 1 and earlier; 27.3 beta 2 and later are not supported.** SystemGroup access requires iOS 27; available features depend on the device and OS. Local plist editing is also supported.
+Supports **iOS / iPadOS 26.0 – 27.4 Beta**. On iOS 26 and 27.0–27.2 the MobileGestalt cache uses the legacy App Group container query; iOS 27.3+ uses the hotd0g/splork parent grant plus single-group race. Powered by [worse_query](https://github.com/forcequitOS/worse_query) and [hotd0g](https://github.com/lostfnm/hotd0g). **worse_query only works on iOS / iPadOS 27.3 beta 1 and earlier; 27.3 beta 2 and later use the hotd0g/splork route for MobileGestalt access.** Available features depend on the device and OS; local plist editing is also supported.
 
 Signing requires a certificate and provisioning profile with at least one usable App Group. Sign the app and its embedded share extension with at least one **common App Group**, and keep the extension when re-signing. Both processes detect their actual signed App Groups at runtime. Distributed IPAs carry ad-hoc signatures with these entitlements embedded so SideStore and AltStore can detect them when re-signing; they are not signed with a developer certificate.
+
+> **LiveContainer:** GestaltX 1.2.4 supports LiveContainer safely. On iOS 27.3 and later, LiveContainer needs at least one additional non-active, empty App Group (the default SideStore + AltStore entitlement pair usually provides one if the other store is unused; otherwise sign LiveContainer with an extra unused App Group). GestaltX never touches LiveContainer's active App Group; if no safe extra group exists, MG access is blocked. On iOS 27.2 and earlier the legacy `Library/Caches`-only route is used. With only one App Group, use the standalone GestaltXHelper token flow or install GestaltX standalone.
 
 ## Download
 
@@ -85,6 +87,9 @@ GestaltX follows your iOS language settings, with English as the default and fal
 ## Credits
 
 - [forcequitOS / Taj C — worse_query](https://github.com/forcequitOS/worse_query)
+- [lostfnm / Simon Münch — hotd0g](https://github.com/lostfnm/hotd0g)
+- [huami1314 / lostfnm — Splork (hotd0g fork)](https://github.com/huami1314/splork)
+- [YangJiiii / rooootdev — blobswap](https://github.com/YangJiiii/blobswap)
 - [neonmodder123](https://github.com/neonmodder123)
 - [skadz108](https://github.com/skadz108)
 - [rooootdev — NeoSpring](https://github.com/rooootdev/neospring)

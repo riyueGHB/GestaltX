@@ -4,8 +4,8 @@
 
 <h1 align="center">GestaltX</h1>
 
-[![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
-[![Platform](https://img.shields.io/badge/iOS-27.0--27.3b1-black?logo=apple)](#uyumluluk)
+[![Version](https://img.shields.io/badge/version-1.2.4-blue)](https://github.com/huamidev/GestaltX)
+[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#uyumluluk)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
@@ -18,7 +18,7 @@ iPhone ve iPad için bir MobileGestalt düzenleyicisi. [huamidev](https://github
 | Kategori | Ön ayarlar ve araçlar |
 | --- | --- |
 | Ekran | Dynamic Island yeteneği ve düzeni, Always-On Display, AOD Canlılığı, yüksek parlaklıklı AOD, AOD flipbook, HDR fotoğraf görüntüleme, duvar kağıdı paralaksı, Liquid Glass düşük güçlü işleme, deneysel PWM ve DisplayPort bayrakları |
-| Cihaz | Model adı, açılış/kapanış tonu, şarj sınırı, dokunarak uyandırma, Kamera Denetimi ayarları, Eylem Düğmesi ayarları, Çarpışma SOS, Ses Karışımı, Uzamsal FaceTime sesi |
+| Cihaz | Model adı, açılış/kapanış tonu, şarj sınırı, dokunarak uyandırma, Kamera Denetimi ayarları, Eylem Düğmesi ayarları, Çarpışma SOS, Ses Karışımı, Uzamsal FaceTime sesi ve CH/A Kısıtlamasını Kaldır (green-tea / not-green-tea önbellek bayrakları; Siri AI / Apple Intelligence'ı etkinleştirme ve eSIM ekleme sınırını kaldırma denemesi) |
 | iPad | Apple Pencil ayarları, Stage Manager yeteneği, iPad uygulama uyumluluğu |
 | Zekâ | Bağımsız bölge kodu seçenekleri, Apple Intelligence yetenek bayrağı, cihaz üzerinde Siri, Ses Zekâsı, Kişisel Çevirmen, Fotoğraflar Temizleme, El Yazısı Sentezi, sürekli dinleyen Hey Siri ve Çin anakarası cihazlarında etkinleştirme denemeleri için satış bölgesi seçenekleri |
 | Gelişmiş | Apple dahili özellik bayrakları, açık etkinleştirme onayıyla sistem genelinde InternalBuild bayrağı, dahili ayarlar paketi, Security Research Device bayrağı |
@@ -45,9 +45,11 @@ Kurtarma şu anda iPhone 11'den iPhone 15/15 Plus'a kadar (ikinci ve üçüncü 
 
 ## Uyumluluk
 
-**iOS / iPadOS 27.0 – 27.3 beta 1** desteklenir. **Cihaz üzerinde MobileGestalt erişimi için iOS / iPadOS 26.x desteklenmez.** [worse_query](https://github.com/forcequitOS/worse_query) ile güçlendirilmiştir. **worse_query yalnızca iOS / iPadOS 27.3 beta 1 ve öncesinde çalışır; 27.3 beta 2 ve sonrası desteklenmez.** SystemGroup erişimi iOS 27 gerektirir; kullanılabilir özellikler cihaza ve OS'a bağlıdır. Yerel plist düzenlemesi de desteklenir.
+**iOS / iPadOS 26.0 – 27.4 Beta** desteklenir. iOS 26 ve 27.0–27.2 sürümlerinde eski App Group sorgusu, iOS 27.3+ sürümlerinde hotd0g/splork üst dizin izni ve tek grup race kullanılır. [worse_query](https://github.com/forcequitOS/worse_query) ve [hotd0g](https://github.com/lostfnm/hotd0g) ile güçlendirilmiştir. **worse_query yalnızca iOS / iPadOS 27.3 beta 1 ve öncesinde çalışır; 27.3 beta 2 ve sonrası MobileGestalt erişimi için hotd0g/splork yolunu kullanır.** Kullanılabilir özellikler cihaza ve OS'a bağlıdır; yerel plist düzenlemesi de desteklenir.
 
 İmzalama, en az bir kullanılabilir App Group içeren bir sertifika ve provisioning profili gerektirir. Uygulamayı ve gömülü paylaşılan uzantısını en az bir **ortak App Group** ile imzalayın ve yeniden imzalarken uzantıyı koruyun. Her iki işlem de çalışma zamanında fiilen imzalanan App Group'larını saptar. Dağıtılan IPA'lar, SideStore ve AltStore'un yeniden imzalarken bunları algılayabilmesi için bu yetenekleri gömülü olarak taşıyan geçici (ad-hoc) imzalarla imzalanır; geliştirici sertifikasıyla imzalanmazlar.
+
+> **LiveContainer:** GestaltX 1.2.4, LiveContainer içinde güvenli kullanımı destekler. iOS 27.3 ve sonrasında LiveContainer'ın en az bir etkin olmayan, boş ek App Group'a ihtiyacı vardır (varsayılan SideStore + AltStore ikili grup kümesi, diğer mağaza kullanılmıyorsa genellikle bunu sağlar; yoksa LiveContainer'ı ek kullanılmayan bir App Group ile imzalayın). GestaltX, LiveContainer'ın etkin App Group'una asla dokunmaz; güvenli ek grup yoksa MG erişimi engellenir. iOS 27.2 ve öncesinde yalnızca `Library/Caches` kullanan eski rota kullanılır. Yalnızca bir App Group varsa, tek başına kurulu GestaltXHelper ile token üretip içe aktarın veya GestaltX'i tek başına kurun.
 
 ## İndirme
 
@@ -82,6 +84,9 @@ GestaltX, iOS dil ayarlarınızı izler; varsayılan ve yedek dil İngilizce'dir
 ## Teşekkürler
 
 - [forcequitOS / Taj C — worse_query](https://github.com/forcequitOS/worse_query)
+- [lostfnm / Simon Münch — hotd0g](https://github.com/lostfnm/hotd0g)
+- [huami1314 / lostfnm — Splork (hotd0g fork)](https://github.com/huami1314/splork)
+- [YangJiiii / rooootdev — blobswap](https://github.com/YangJiiii/blobswap)
 - [neonmodder123](https://github.com/neonmodder123)
 - [skadz108](https://github.com/skadz108)
 - [rooootdev — NeoSpring](https://github.com/rooootdev/neospring)
