@@ -329,6 +329,7 @@
   "The artwork field is not a dictionary. Edit it in MG Control before using these presets.": "فیلد artwork از نوع دیکشنری نیست. پیش از استفاده از این پیش‌تنظیم‌ها، آن را در MG Control ویرایش کنید.",
   "WAPI": "WAPI",
   "Disable WAPI": "غیرفعال کردن WAPI",
+  "Restore China Defaults": "بازگردانی پیش‌فرض‌های چین",
   "Restore Original": "بازگردانی مقدار اصلی",
   "High-Luminance Always-On Display": "نمایش همیشه‌روشن با روشنایی بالا",
   "Allow Always-On Display to reach a higher brightness level.": "اجازه می‌دهد نمایش همیشه‌روشن به روشنایی بالاتری برسد.",

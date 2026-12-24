@@ -95,6 +95,12 @@ final class AccessTrace: @unchecked Sendable {
         try wapiEdited.setWAPI(false, using: layout)
         try DeviceCacheOptions.validateEdit(from: wapiDocument, to: wapiEdited, using: layout)
         try expect(!DeviceCacheOptions.wapi(in: wapiEdited, using: layout), "Use relocated WAPI offsets")
+        var defaults = wapiEdited
+        try defaults.setCacheOptions(.enabled, using: layout)
+        try defaults.setWAPI(true, using: layout)
+        try expect(DeviceCacheOptions.flags(in: defaults, using: layout) == .enabled, "WAPI defaults must preserve region flags")
+        try defaults.setCacheOptions(.restricted, using: layout)
+        try expect(defaults.matches(wapiDocument), "Both defaults restore 1, 0, 1")
         var absentWAPI = descriptors
         put(UInt64(0), into: &absentWAPI, at: 128)
         let withoutWAPI = try MobileGestaltCacheLayout.scan(strings: strings, stringAddress: address, constants: [absentWAPI])

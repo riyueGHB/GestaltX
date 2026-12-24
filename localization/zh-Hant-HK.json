@@ -329,6 +329,7 @@
   "The artwork field is not a dictionary. Edit it in MG Control before using these presets.": "artwork 欄位不是字典，請先在 MG 控制中編輯此欄位，再使用這些預設。",
   "WAPI": "WAPI",
   "Disable WAPI": "關閉 WAPI",
+  "Restore China Defaults": "回復國行預設值",
   "Restore Original": "還原原值",
   "High-Luminance Always-On Display": "高亮度永遠顯示",
   "Allow Always-On Display to reach a higher brightness level.": "允許「永遠顯示」達到更高亮度。",

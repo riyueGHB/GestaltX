@@ -139,6 +139,7 @@ final class GestaltManager: ObservableObject {
             case .keep: flags = try DeviceCacheOptions.flags(in: snapshot.document)
             case .enable: flags = .enabled
             case .restoreOriginal: flags = try snapshot.originalCachedOptionFlags()
+            case .chinaDefault: flags = .restricted
             }
             try document.setCacheOptions(flags)
             working = document
@@ -154,6 +155,7 @@ final class GestaltManager: ObservableObject {
             case .keep: value = try DeviceCacheOptions.wapi(in: snapshot.document)
             case .disable: value = false
             case .restoreOriginal: value = try snapshot.originalWAPI()
+            case .chinaDefault: value = true
             }
             try document.setWAPI(value)
             working = document

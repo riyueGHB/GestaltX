@@ -329,6 +329,7 @@
   "The artwork field is not a dictionary. Edit it in MG Control before using these presets.": "Trường artwork không phải là từ điển. Hãy chỉnh sửa trường này trong MG Control trước khi dùng các thiết lập sẵn này.",
   "WAPI": "WAPI",
   "Disable WAPI": "Tắt WAPI",
+  "Restore China Defaults": "Khôi phục mặc định Trung Quốc",
   "Restore Original": "Khôi phục giá trị gốc",
   "High-Luminance Always-On Display": "Màn hình luôn bật độ sáng cao",
   "Allow Always-On Display to reach a higher brightness level.": "Cho phép Màn hình luôn bật đạt độ sáng cao hơn.",

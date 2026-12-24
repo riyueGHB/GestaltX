@@ -324,6 +324,7 @@
   "The artwork field is not a dictionary. Edit it in MG Control before using these presets.": "artwork 필드가 유효한 딕셔너리 구조가 아닙니다. 이 프리셋 항목들을 사용하기 전에 MG Control 메뉴에서 해당 필드를 먼저 수정하십시오.",
   "WAPI": "WAPI",
   "Disable WAPI": "WAPI 비활성화",
+  "Restore China Defaults": "중국 기본값 복원",
   "Restore Original": "원본 복원",
   "High-Luminance Always-On Display": "고휘도 상시표시형 디스플레이",
   "Allow Always-On Display to reach a higher brightness level.": "상시표시형 디스플레이가 더 높은 밝기에 도달하도록 제한을 해제합니다.",
